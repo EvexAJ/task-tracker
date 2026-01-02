@@ -1,0 +1,438 @@
+/* Imports Poppins font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+/* Defines global theme variables */
+:root {
+  --neutral-black-400: #1e1e1e; /* Main text color */
+  --neutral-white: #ffffff; /* White color */
+  --cyan-400: #28bae3; /* Cyan light */
+  --cyan-500: #1e9abc; /* Cyan main */
+  --cyan-700: #176378; /* Cyan dark */
+  --cyan-hover: #117996; /* Cyan hover */
+  --gray-100: #d1d0d0; /* Light gray */
+  --gray-400: #cbcbcb; /* Border gray */
+  --danger-red: #ea3b3b; /* Danger red */
+  --warning-yellow: #deaa39; /* Warning yellow */
+}
+
+/* Reset default padding/margins */
+* {
+  margin: 0; /* Remove margin */
+  padding: 0; /* Remove padding */
+  box-sizing: border-box; /* Better sizing */
+  border: none; /* Remove borders */
+  outline: none; /* Remove outline */
+  font-family: "Poppins", sans-serif; /* Apply font */
+}
+
+/* ✅ FIX: only body has overflow hidden, not all elements */
+body {
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Make 1rem = 10px (for easier sizing) */
+html {
+  font-size: 62.5%;
+}
+
+/* Section layout */
+section {
+  padding: 0 8% 2rem; /* Left/right padding and bottom spacing */
+  display: flex; /* Flexbox layout */
+  flex-direction: column; /* Stack items vertically */
+  align-items: center; /* Center items */
+}
+
+/* Title text */
+.panel-title {
+  margin-bottom: 1.5rem; /* Space below */
+  color: var(--neutral-black-400); /* Text color */
+}
+
+/* ============================= */
+/* INPUT SECTION */
+/* ============================= */
+
+.task-input-panel {
+  margin-top: 4rem; /* Push down from top */
+}
+
+.task-input-card {
+  border: 1px solid var(--gray-400); /* Border */
+  border-radius: 10px; /* Rounded corners */
+  padding: 1.8rem 3rem; /* Inside padding */
+  width: 100%; /* Full width */
+  transition: transform 0.2s ease; /* Smooth hover animation */
+}
+
+.task-input-card:hover {
+  transform: translateY(-2px); /* Lift slightly */
+}
+
+.task-input-row {
+  display: flex; /* Horizontal layout */
+  align-items: center; /* Vertical center */
+  margin-bottom: 0.5rem; /* Space below */
+}
+
+.task-input-icon {
+  background: var(--cyan-500); /* Cyan background */
+  color: var(--neutral-white); /* White icon */
+  padding: 0.6rem; /* Inner spacing */
+  font-size: 1.9rem; /* Icon size */
+  border-top-left-radius: 6px; /* Round corner */
+  border-bottom-left-radius: 6px;
+}
+
+.task-input-field {
+  width: 100%; /* Fill remaining space */
+  border: 1px solid var(--cyan-500); /* Border */
+  padding: 0.8rem; /* Inner spacing */
+  border-bottom-right-radius: 6px; /* Rounded corner */
+  border-top-right-radius: 6px;
+}
+
+.task-input-field::placeholder {
+  text-indent: 1rem; /* Padding inside placeholder */
+  color: var(--gray-100); /* Placeholder color */
+}
+
+/* Error message */
+.task-input-error {
+  color: var(--danger-red); /* Red */
+  font-size: 1.3rem; /* Small text */
+  margin-top: 0.4rem; /* Space above */
+  animation: shake 0.35s ease; /* Shake animation */
+}
+
+/* Shake animation for errors */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Buttons should allow ripple to appear inside */
+.task-add-btn,
+.task-filter-btn,
+.task-bulk-delete-btn,
+.dialog-btn {
+  position: relative; /* Needed for ripple positioning */
+  overflow: hidden; /* Hide ripple overflow */
+}
+
+/* Ripple circle element */
+.ripple-circle {
+  position: absolute; /* Place inside button */
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.7); /* White transparent */
+  border-radius: 50%; /* Circle */
+  transform: translate(-50%, -50%) scale(0); /* Start small */
+  animation: ripple 0.6s ease-out; /* Expand */
+  pointer-events: none; /* Ignore mouse interactions */
+}
+
+/* Ripple animation */
+@keyframes ripple {
+  to {
+    transform: translate(-50%, -50%) scale(20);
+    opacity: 0;
+  }
+}
+
+/* Add button styles */
+.task-add-btn {
+  background: var(--cyan-500);
+  color: var(--neutral-white);
+  cursor: pointer;
+  padding: 0.8rem;
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 1rem;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.task-add-btn:hover {
+  background: var(--cyan-hover);
+  transform: translateY(-1px);
+}
+
+.task-add-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* ============================= */
+/* FILTER BAR */
+/* ============================= */
+
+.task-filter-bar {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  height: 5rem;
+}
+
+.task-filter-btn {
+  flex: 1;
+  background: var(--cyan-500);
+  color: var(--neutral-white);
+  padding: 0.8rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.task-filter-btn:hover {
+  background: var(--cyan-hover);
+  transform: translateY(-1px);
+}
+
+.task-filter-btn.is-active {
+  background: var(--cyan-700);
+  box-shadow: 0 6px 18px rgba(40, 186, 227, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ============================= */
+/* TASK LIST */
+/* ============================= */
+
+.task-list-scroll {
+  margin-top: 2rem;
+  overflow-y: auto;
+  max-height: 35rem;
+  width: 100%;
+}
+
+/* ✅ FIX: NO hover translate → prevents flicker glitch */
+.task-item {
+  border: 1px solid var(--gray-400);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  background: white;
+
+  will-change: transform; /* Helps GPU rendering */
+  transform: translateZ(0); /* Fix flicker on icons */
+  transition: box-shadow 0.2s ease;
+}
+
+.task-item:hover {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08); /* Nice shadow */
+}
+
+.task-item-text {
+  font-size: 1.3rem;
+  color: var(--neutral-black-400);
+}
+
+.task-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+}
+
+/* ✅ FIX: stable icon hitbox */
+.task-item-actions i {
+  display: inline-flex; /* Fixed layout */
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem; /* Prevent layout shifting */
+  height: 2.6rem;
+  border-radius: 8px;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.task-item-checkbox {
+  cursor: pointer;
+}
+
+.task-item-edit {
+  cursor: pointer;
+  color: var(--warning-yellow);
+}
+
+.task-item-edit:hover {
+  transform: rotate(-10deg) scale(1.15);
+  background: rgba(222, 170, 57, 0.12);
+}
+
+.task-item-delete {
+  cursor: pointer;
+  color: var(--danger-red);
+}
+
+.task-item-delete:hover {
+  transform: rotate(10deg) scale(1.15);
+  background: rgba(234, 59, 59, 0.12);
+}
+
+/* Done state */
+.task-item.is-done {
+  background: #fff2f2;
+}
+
+.task-item.is-done .task-item-text {
+  text-decoration: line-through;
+  color: var(--danger-red);
+}
+
+/* Task animations */
+.task-fade-in {
+  animation: taskIn 0.35s ease;
+}
+
+@keyframes taskIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task-fade-out {
+  animation: taskOut 0.35s ease forwards;
+}
+
+@keyframes taskOut {
+  to { opacity: 0; transform: translateX(40px); }
+}
+
+/* Empty state */
+.task-empty-state {
+  text-align: center;
+  color: #999;
+  margin: 2rem 0;
+  font-size: 1.3rem;
+}
+
+/* ============================= */
+/* BULK DELETE BUTTONS */
+/* ============================= */
+
+.task-bulk-actions {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.task-bulk-delete-btn {
+  flex: 1;
+  padding: 0.8rem;
+  background: var(--danger-red);
+  color: var(--neutral-white);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.task-bulk-delete-btn:hover {
+  transform: translateY(-2px);
+}
+
+.task-bulk-delete-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* ============================= */
+/* MODALS */
+/* ============================= */
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.6rem;
+}
+
+.dialog-card {
+  width: 100%;
+  max-width: 42rem;
+  background: #fff;
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* Pop animation */
+.dialog-pop {
+  animation: popIn 0.28s ease;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.dialog-title {
+  font-size: 1.8rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.dialog-message {
+  font-size: 1.4rem;
+  margin-bottom: 1.6rem;
+  text-align: center;
+}
+
+.dialog-input {
+  width: 100%;
+  border: 1px solid #cfcfcf;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.dialog-error {
+  color: var(--danger-red);
+  font-size: 1.3rem;
+  min-height: 1.6rem;
+  text-align: center;
+  margin-bottom: 0.8rem;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.dialog-btn {
+  padding: 0.8rem 1.6rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.3rem;
+  color: #fff;
+  transition: transform 0.15s ease;
+}
+
+.dialog-btn:active {
+  transform: scale(0.97);
+}
+
+.dialog-btn-primary {
+  background: var(--cyan-500);
+}
+
+.dialog-btn-primary:hover {
+  background: var(--cyan-hover);
+}
+
+.dialog-btn-danger {
+  background: var(--danger-red);
+}
+
+.dialog-btn-danger:hover {
+  background: #c63131;
+}

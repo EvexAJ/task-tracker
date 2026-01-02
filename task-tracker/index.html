@@ -1,0 +1,69 @@
+<!DOCTYPE html> <!-- Declares this document as HTML5 -->
+<html lang="en"> <!-- Starts the HTML page and sets language to English -->
+  <head> <!-- Head contains metadata, CSS, title, etc. -->
+    <meta charset="UTF-8" /> <!-- Supports all characters (Arabic, English, emojis, etc.) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Makes layout responsive on phones -->
+    <title>Task Tracker</title> <!-- Page title shown on browser tab -->
+
+    <link rel="stylesheet" href="style.css" /> <!-- Loads your CSS file -->
+
+    <!-- Loads Boxicons icon library (pencil/trash icons) -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body> <!-- Visible page content begins here -->
+    <!-- ================================ -->
+    <!-- TASK INPUT SECTION -->
+    <!-- ================================ -->
+    <section class="task-input-panel"> <!-- Main wrapper for the input area -->
+      <h1 class="panel-title">Task Input</h1> <!-- Title text -->
+
+      <div class="task-input-card"> <!-- Styled card wrapper for input + button -->
+        <div class="task-input-row"> <!-- Row that holds icon + input -->
+          <i class="bx bx-spreadsheet task-input-icon"></i> <!-- Decorative icon -->
+          <input
+            class="task-input-field"
+            type="text"
+            placeholder="New task"
+          /> <!-- Input field where user types task -->
+        </div>
+
+        <button class="task-add-btn btn-ripple" id="taskAddBtn">
+          Add new task
+        </button> <!-- Button triggers adding a task -->
+      </div>
+    </section>
+
+    <!-- ================================ -->
+    <!-- TASK LIST SECTION -->
+    <!-- ================================ -->
+    <section class="task-list-panel"> <!-- Wrapper for task list area -->
+      <h1 class="panel-title">Task List</h1> <!-- Title -->
+
+      <div class="task-filter-bar"> <!-- Contains filter buttons -->
+        <button class="task-filter-btn is-active btn-ripple">All</button> <!-- Shows all tasks -->
+        <button class="task-filter-btn btn-ripple">Done</button> <!-- Shows done tasks -->
+        <button class="task-filter-btn btn-ripple">Todo</button> <!-- Shows not-done tasks -->
+      </div>
+
+      <div class="task-list-scroll"> <!-- Scroll container -->
+        <div class="task-list-root"></div> <!-- Tasks are inserted here using JS -->
+      </div>
+
+      <div class="task-bulk-actions"> <!-- Bulk actions container -->
+        <button class="task-bulk-delete-btn btn-ripple">
+          Delete Done Tasks
+        </button> <!-- Deletes completed tasks -->
+
+        <button class="task-bulk-delete-btn btn-ripple">
+          Delete All Tasks
+        </button> <!-- Deletes all tasks -->
+      </div>
+    </section>
+
+    <script src="script.js"></script> <!-- Loads JS after HTML loads -->
+  </body>
+</html>
